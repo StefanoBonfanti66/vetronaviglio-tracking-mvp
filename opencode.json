@@ -2,37 +2,64 @@
   "$schema": "https://opencode.ai/config.json",
   "model": "ollama/qwen3.5:0.8b",
   "mcp": {
-    "filesystem": {
-      "type": "local",
-      "command": ["npx", "-y", "@modelcontextprotocol/server-filesystem"],
-      "environment": {
-        "ALLOWED_DIRECTORIES": "/home/sbonfanti/ai-dev,/home/sbonfanti/Scrivania/Progetti"
-      }
-    },
-    "github": {
-      "type": "local",
-      "command": ["npx", "-y", "@modelcontextprotocol/server-github"],
-      "environment": {
-        "GITHUB_PERSONAL_ACCESS_TOKEN": "$GITHUB_PAT"
-      }
-    },
-    "duckduckgo-search": {
-      "type": "local",
-      "command": ["npx", "-y", "@ericthered926/duckduckgo-mcp-server"]
-    },
-    "playwright": {
-      "type": "local",
-      "command": ["npx", "-y", "@playwright/mcp@latest"]
-    },
-    "vercel": {
-      "type": "local",
-      "command": ["npx", "-y", "mcp-remote", "https://mcp.vercel.com"]
-    },
-    "supabase": {
-      "type": "local",
-      "command": ["npx", "-y", "@supabase/mcp-server-supabase@latest"],
-      "environment": {
-        "SUPABASE_ACCESS_TOKEN": "$SUPABASE_MCP_TOKEN"
+    "servers": {
+      "filesystem": {
+        "type": "local",
+        "command": [
+          "/usr/bin/node",
+          "/data/workspace/Progetti/opencode-config/mcp-runtime/node_modules/.bin/mcp-server-filesystem"
+        ],
+        "environment": {
+          "ALLOWED_DIRECTORIES": "/home/sbonfanti/ai-dev,/home/sbonfanti/Scrivania/Progetti"
+        },
+        "disabled": true
+      },
+      "github": {
+        "type": "local",
+        "command": [
+          "/usr/bin/node",
+          "/data/workspace/Progetti/opencode-config/mcp-runtime/node_modules/.bin/mcp-server-github"
+        ],
+        "environment": {
+          "GITHUB_PERSONAL_ACCESS_TOKEN": "$GITHUB_PAT"
+        },
+        "disabled": true
+      },
+      "duckduckgo-search": {
+        "type": "local",
+        "command": [
+          "/usr/bin/node",
+          "/data/workspace/Progetti/opencode-config/mcp-runtime/node_modules/.bin/duckduckgo-mcp-server"
+        ],
+        "disabled": true
+      },
+      "playwright": {
+        "type": "local",
+        "command": [
+          "/usr/bin/node",
+          "/data/workspace/Progetti/opencode-config/mcp-runtime/node_modules/.bin/playwright-mcp"
+        ],
+        "disabled": true
+      },
+      "vercel": {
+        "type": "local",
+        "command": [
+          "/usr/bin/node",
+          "/data/workspace/Progetti/opencode-config/mcp-runtime/node_modules/.bin/mcp-remote",
+          "https://mcp.vercel.com"
+        ],
+        "disabled": true
+      },
+      "supabase": {
+        "type": "local",
+        "command": [
+          "/usr/bin/node",
+          "/data/workspace/Progetti/opencode-config/mcp-runtime/node_modules/.bin/mcp-server-supabase"
+        ],
+        "environment": {
+          "SUPABASE_ACCESS_TOKEN": "$SUPABASE_MCP_TOKEN"
+        },
+        "disabled": true
       }
     }
   }
